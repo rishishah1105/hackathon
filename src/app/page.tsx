@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import { classifyMood, generateSummary } from "@/lib/ai";
 import { revalidatePath } from "next/cache";
+import { ShelfViews } from "./ShelfViews";
 
 export default async function Home() {
 
@@ -44,8 +45,8 @@ export default async function Home() {
   console.log(data);
 
   return (
-    <div style={{ padding: "40px" }}>
-      <h1>SHELFLIFE Database Test</h1>
+    <div style={{ padding: "40px", minHeight: "100vh", background: "radial-gradient(circle at top, #1f2340 0%, #090b14 45%, #05060b 100%)", color: "#e7ebff" }}>
+      <h1 style={{ marginBottom: "20px", letterSpacing: "0.5px" }}>SHELFLIFE Database Test</h1>
 
       <form action={saveLink} style={{ marginBottom: "24px" }}>
         <input
@@ -65,14 +66,7 @@ export default async function Home() {
         <p>Database Error</p>
       )}
 
-      {data?.map((link) => (
-        <div key={link.id}>
-          <h2>{link.title}</h2>
-          <p>{link.mood}</p>
-          <p>Decay: {link.decay_score}</p>
-          <hr />
-        </div>
-      ))}
+      <ShelfViews links={data ?? []} />
 
     </div>
   );
